@@ -1,0 +1,444 @@
+{
+  "muestra": true,
+  "generadoEn": "2026-12-14T15:20:00.000Z",
+  "kpis": [
+    {
+      "key": "sinObs",
+      "label": "Unidades entregadas sin observaciones",
+      "meta": "≥ 80%",
+      "frecuencia": "Mensual",
+      "fuente": "Actas de entrega",
+      "valor": "71%",
+      "ok": false,
+      "disponible": true,
+      "nota": null,
+      "motivo": null
+    },
+    {
+      "key": "tiempoCierre",
+      "label": "Tiempo promedio cierre postventa",
+      "meta": "≤ 15 días",
+      "frecuencia": "Mensual",
+      "fuente": "Carga Postventa",
+      "valor": "13.2 días",
+      "ok": true,
+      "disponible": true,
+      "nota": null,
+      "motivo": null
+    },
+    {
+      "key": "abiertos30",
+      "label": "Casos postventa abiertos > 30 días",
+      "meta": "≤ 5%",
+      "frecuencia": "Mensual",
+      "fuente": "Carga Postventa",
+      "valor": "4%",
+      "ok": true,
+      "disponible": true,
+      "nota": null,
+      "motivo": null
+    },
+    {
+      "key": "nps",
+      "label": "NPS (Net Promoter Score)",
+      "meta": "≥ 60",
+      "frecuencia": "Trimestral",
+      "fuente": "Encuesta clientes",
+      "valor": "58 pts",
+      "ok": false,
+      "disponible": true,
+      "nota": null,
+      "motivo": null
+    },
+    {
+      "key": "sernac",
+      "label": "Reclamos SERNAC",
+      "meta": "0",
+      "frecuencia": "Mensual",
+      "fuente": "Registro legal",
+      "valor": null,
+      "ok": null,
+      "disponible": false,
+      "nota": null,
+      "motivo": "Ninguna planilla conectada registra reclamos SERNAC"
+    },
+    {
+      "key": "tasaRespuesta",
+      "label": "Encuestas de satisfacción respondidas",
+      "meta": "≥ 70%",
+      "frecuencia": "Trimestral",
+      "fuente": "Plataforma de encuestas",
+      "valor": "64%",
+      "ok": false,
+      "disponible": true,
+      "nota": null,
+      "motivo": null
+    },
+    {
+      "key": "reprogramadas",
+      "label": "Entregas reprogramadas por calidad (rechazos)",
+      "meta": "≤ 5%",
+      "frecuencia": "Mensual",
+      "fuente": "Entregas por edificio",
+      "valor": "3.1%",
+      "ok": true,
+      "disponible": true,
+      "nota": null,
+      "motivo": null
+    }
+  ],
+  "garantias": {
+    "unidades": 2262,
+    "t": 136,
+    "i": 903,
+    "e": 2191,
+    "sin": 71,
+    "todas": 136,
+    "proyectosSinDatos": 12
+  },
+  "mttr": {
+    "ultimos12Meses": 13.4,
+    "series": [
+      {
+        "label": "Ene 26",
+        "valor": 15.1
+      },
+      {
+        "label": "Feb 26",
+        "valor": 14.2
+      },
+      {
+        "label": "Mar 26",
+        "valor": 16.0
+      },
+      {
+        "label": "Abr 26",
+        "valor": 13.0
+      },
+      {
+        "label": "May 26",
+        "valor": 12.4
+      },
+      {
+        "label": "Jun 26",
+        "valor": 13.8
+      },
+      {
+        "label": "Jul 26",
+        "valor": 12.9
+      },
+      {
+        "label": "Ago 26",
+        "valor": 13.6
+      },
+      {
+        "label": "Sep 26",
+        "valor": 12.1
+      },
+      {
+        "label": "Oct 26",
+        "valor": 13.0
+      },
+      {
+        "label": "Nov 26",
+        "valor": 12.7
+      },
+      {
+        "label": "Dic 26",
+        "valor": 13.2
+      }
+    ]
+  },
+  "backlog": {
+    "actual": 186,
+    "series": [
+      {
+        "label": "Ene 26",
+        "ingresados": 120,
+        "cerrados": 110,
+        "backlog": 160
+      },
+      {
+        "label": "Feb 26",
+        "ingresados": 98,
+        "cerrados": 104,
+        "backlog": 154
+      },
+      {
+        "label": "Mar 26",
+        "ingresados": 130,
+        "cerrados": 115,
+        "backlog": 169
+      },
+      {
+        "label": "Abr 26",
+        "ingresados": 105,
+        "cerrados": 118,
+        "backlog": 156
+      },
+      {
+        "label": "May 26",
+        "ingresados": 110,
+        "cerrados": 109,
+        "backlog": 157
+      },
+      {
+        "label": "Jun 26",
+        "ingresados": 125,
+        "cerrados": 112,
+        "backlog": 170
+      },
+      {
+        "label": "Jul 26",
+        "ingresados": 99,
+        "cerrados": 120,
+        "backlog": 149
+      },
+      {
+        "label": "Ago 26",
+        "ingresados": 115,
+        "cerrados": 108,
+        "backlog": 156
+      },
+      {
+        "label": "Sep 26",
+        "ingresados": 102,
+        "cerrados": 117,
+        "backlog": 141
+      },
+      {
+        "label": "Oct 26",
+        "ingresados": 121,
+        "cerrados": 106,
+        "backlog": 156
+      },
+      {
+        "label": "Nov 26",
+        "ingresados": 108,
+        "cerrados": 103,
+        "backlog": 161
+      },
+      {
+        "label": "Dic 26",
+        "ingresados": 112,
+        "cerrados": 87,
+        "backlog": 186
+      }
+    ]
+  },
+  "reincidencia": {
+    "tasaReincidencia": 17.5,
+    "tasaPrimeraVez": 82.5,
+    "totalConsiderados": 640
+  },
+  "encuesta": {
+    "tasaRespuesta": 64,
+    "totalEncuestas": 175,
+    "nps": 58
+  },
+  "avance": {
+    "revisadoHasta": "2026-12-11",
+    "partidas": [
+      {
+        "nombre": "Movimiento de tierra",
+        "unidad": "m³",
+        "realPct": 44.2,
+        "progPct": 52.8,
+        "series": [
+          {
+            "label": "Oct 26",
+            "prog": 12.0,
+            "real": 10.5
+          },
+          {
+            "label": "Oct 26",
+            "prog": 18.5,
+            "real": 16.0
+          },
+          {
+            "label": "Nov 26",
+            "prog": 26.0,
+            "real": 22.4
+          },
+          {
+            "label": "Nov 26",
+            "prog": 33.0,
+            "real": 28.1
+          },
+          {
+            "label": "Nov 26",
+            "prog": 39.5,
+            "real": 34.0
+          },
+          {
+            "label": "Dic 26",
+            "prog": 45.0,
+            "real": 39.2
+          },
+          {
+            "label": "Dic 26",
+            "prog": 48.6,
+            "real": 42.0
+          },
+          {
+            "label": "Dic 26",
+            "prog": 52.8,
+            "real": 44.2
+          },
+          {
+            "label": "Ene 27",
+            "prog": 57.0,
+            "real": null
+          },
+          {
+            "label": "Ene 27",
+            "prog": 62.5,
+            "real": null
+          },
+          {
+            "label": "Feb 27",
+            "prog": 70.0,
+            "real": null
+          },
+          {
+            "label": "Feb 27",
+            "prog": 78.0,
+            "real": null
+          }
+        ]
+      },
+      {
+        "nombre": "Hormigón",
+        "unidad": "m³",
+        "realPct": 21.6,
+        "progPct": 27.0,
+        "series": [
+          {
+            "label": "Nov 26",
+            "prog": 5.0,
+            "real": 4.1
+          },
+          {
+            "label": "Nov 26",
+            "prog": 12.0,
+            "real": 9.8
+          },
+          {
+            "label": "Dic 26",
+            "prog": 20.0,
+            "real": 16.5
+          },
+          {
+            "label": "Dic 26",
+            "prog": 27.0,
+            "real": 21.6
+          },
+          {
+            "label": "Ene 27",
+            "prog": 35.0,
+            "real": null
+          },
+          {
+            "label": "Feb 27",
+            "prog": 50.0,
+            "real": null
+          }
+        ]
+      },
+      {
+        "nombre": "Pilas",
+        "unidad": "pilas",
+        "realPct": 38.0,
+        "progPct": 44.0,
+        "total": 34,
+        "ejecutadas": 13
+      }
+    ]
+  },
+  "fuentes": {
+    "cartera": true,
+    "garantias": true,
+    "carga": true,
+    "encuesta": true,
+    "avance": true,
+    "calendario": true
+  },
+  "calendario": {
+    "proximos30Dias": 42,
+    "semanas": [
+      {
+        "inicio": "2026-11-16",
+        "label": "16 nov",
+        "programadas": 0,
+        "realizadas": 4
+      },
+      {
+        "inicio": "2026-11-23",
+        "label": "23 nov",
+        "programadas": 0,
+        "realizadas": 6
+      },
+      {
+        "inicio": "2026-11-30",
+        "label": "30 nov",
+        "programadas": 0,
+        "realizadas": 5
+      },
+      {
+        "inicio": "2026-12-07",
+        "label": "07 dic",
+        "programadas": 0,
+        "realizadas": 8
+      },
+      {
+        "inicio": "2026-12-14",
+        "label": "14 dic",
+        "programadas": 12,
+        "realizadas": 3
+      },
+      {
+        "inicio": "2026-12-21",
+        "label": "21 dic",
+        "programadas": 15,
+        "realizadas": 0
+      },
+      {
+        "inicio": "2026-12-28",
+        "label": "28 dic",
+        "programadas": 9,
+        "realizadas": 0
+      },
+      {
+        "inicio": "2027-01-04",
+        "label": "04 ene",
+        "programadas": 6,
+        "realizadas": 0
+      },
+      {
+        "inicio": "2027-01-11",
+        "label": "11 ene",
+        "programadas": 0,
+        "realizadas": 0
+      },
+      {
+        "inicio": "2027-01-18",
+        "label": "18 ene",
+        "programadas": 0,
+        "realizadas": 0
+      },
+      {
+        "inicio": "2027-01-25",
+        "label": "25 ene",
+        "programadas": 0,
+        "realizadas": 0
+      },
+      {
+        "inicio": "2027-02-01",
+        "label": "01 feb",
+        "programadas": 0,
+        "realizadas": 0
+      }
+    ],
+    "realizadasUltimas4Semanas": 31
+  }
+}
