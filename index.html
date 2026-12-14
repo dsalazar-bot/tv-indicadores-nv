@@ -1,16 +1,518 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/tv-indicadores-nv/Logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Pulso NV - Reportes Postventa</title>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script type="module" crossorigin src="/tv-indicadores-nv/assets/index-DOJBzdBI.js"></script>
-    <link rel="stylesheet" crossorigin href="/tv-indicadores-nv/assets/index-FsytThew.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicadores Área Técnica · Norte Verde</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #2f5233; font-family: Arial, Helvetica, sans-serif; cursor: none; }
+#lienzo { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; color: #fff; background: #2f5233; -webkit-transform-origin: 0 0; transform-origin: 0 0; overflow: hidden; }
+#cabecera { position: absolute; left: 0; top: 0; width: 1280px; height: 100px; }
+#cabecera .marca { position: absolute; left: 32px; top: 22px; }
+#cabecera .kicker { margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8fc766; }
+#cabecera h1 { margin: 4px 0 0 0; font-size: 28px; font-weight: bold; }
+#cabecera .derecha { position: absolute; right: 32px; top: 2px; text-align: right; }
+#clima { font-size: 16px; font-weight: bold; }
+#clima-sub { font-size: 12px; color: #cfd8cc; margin-top: 2px; }
+#reloj { font-size: 36px; font-weight: bold; margin-top: 4px; }
+#datos-al { font-size: 12px; color: #cfd8cc; }
+#muestra { display: inline-block; background: #fbbf24; color: #2f5233; font-size: 11px; font-weight: bold; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-bottom: 4px; }
+#main { position: absolute; left: 32px; top: 134px; width: 1216px; height: 480px; background: #fff; border-radius: 14px; overflow: hidden; color: #2f5233; }
+.slide { position: absolute; left: 24px; top: 18px; width: 1168px; height: 456px; display: none; }
+.slide.activa { display: block; }
+.contador { font-size: 13px; color: #9ca3af; font-weight: bold; }
+.slide h2 { margin: 2px 0 14px 0; font-size: 24px; color: #2f5233; }
+.fila { width: 100%; height: 150px; margin-bottom: 14px; }
+.tarjeta { display: inline-block; vertical-align: top; box-sizing: border-box; width: 24%; height: 100%; margin-right: 1.33%; padding: 14px 16px; border: 1px solid #e5e7eb; background: #f9fafb; border-radius: 10px; position: relative; overflow: hidden; }
+.tarjeta.dos { width: 49%; }
+.tarjeta.tres { width: 32%; }
+.tarjeta.ultima { margin-right: 0; }
+.tarjeta .titulo { font-size: 14px; color: #4b5563; font-weight: bold; padding-right: 22px; }
+.tarjeta .valor { font-size: 38px; font-weight: bold; color: #2f5233; margin-top: 8px; }
+.tarjeta .sub { font-size: 13px; color: #6b7280; margin-top: 4px; }
+.tarjeta .nota { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+.punto { position: absolute; right: 14px; top: 16px; width: 12px; height: 12px; border-radius: 6px; background: #d1d5db; }
+.punto.ok { background: #70ad47; }
+.punto.alerta { background: #fbbf24; }
+.punto.mal { background: #ef4444; }
+.grafico { width: 100%; height: 205px; position: relative; }
+.leyenda { font-size: 13px; color: #374151; margin-top: 4px; }
+.leyenda span { display: inline-block; margin-right: 18px; }
+.cuadro { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.texto { font-size: 15px; color: #6b7280; margin-top: 10px; }
+.vacio { font-size: 18px; color: #9ca3af; }
+#pie { position: absolute; left: 32px; top: 636px; width: 1216px; height: 60px; }
+#puntos { position: absolute; left: 0; top: 22px; }
+#puntos span { display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.3); margin-right: 8px; }
+#puntos span.on { background: #fff; }
+#barra { position: absolute; left: 120px; top: 25px; width: 880px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.2); overflow: hidden; }
+#progreso { height: 8px; width: 0px; background: #8fc766; }
+#nota-pie { position: absolute; right: 0; top: 20px; font-size: 12px; color: #cfd8cc; }
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <div id="cabecera">
+    <div class="marca">
+      <p class="kicker">Norte Verde · Área Técnica</p>
+      <h1>Indicadores de gestión</h1>
+    </div>
+    <div class="derecha">
+      <div id="clima"></div>
+      <div id="clima-sub"></div>
+      <div id="muestra" style="display:none">Muestra · datos de ejemplo</div>
+      <div id="reloj"></div>
+      <div id="datos-al">Cargando datos…</div>
+    </div>
+  </div>
+
+  <div id="main"></div>
+
+  <div id="pie">
+    <div id="puntos"></div>
+    <div id="barra"><div id="progreso"></div></div>
+    <div id="nota-pie">Cifras agregadas · Pulso NV</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LIENZO_W = 1280;
+  var LIENZO_H = 720;
+  var DURACION_MS = 15000;
+  var REFRESCO_DATOS_MS = 5 * 60000;
+  var REFRESCO_CLIMA_MS = 15 * 60000;
+  var META_MTTR = 15;
+  var META_REINCIDENCIA = 20;
+  var META_RESPUESTA = 70;
+  var VERDE = '#70ad47';
+  var VERDE_CLARO = '#8fc766';
+  var OSCURO = '#2f5233';
+  var AMBAR = '#d97706';
+  var CLIMA_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.66&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FSantiago&forecast_days=1';
+
+  var datos = null;
+  var activa = 0;
+  var inicioSlide = new Date().getTime();
+  var numSlides = 7;
+
+  // ---------- utilidades ----------
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(n) {
+    if (n === null || n === undefined || isNaN(n)) return '0';
+    var s = String(Math.round(n));
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.substring(1);
+    var out = '';
+    while (s.length > 3) {
+      out = '.' + s.substring(s.length - 3) + out;
+      s = s.substring(0, s.length - 3);
+    }
+    return (neg ? '-' : '') + s + out;
+  }
+
+  function pct(n, d) {
+    if (!d) return '—';
+    return Math.round((n / d) * 100) + '%';
+  }
+
+  function dosDig(n) { return (n < 10 ? '0' : '') + n; }
+
+  function horaLocal(d) { return dosDig(d.getHours()) + ':' + dosDig(d.getMinutes()); }
+
+  // "2026-12-14T15:20:00.000Z" -> Date, sin depender de Date.parse de ISO.
+  function parseIso(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || '');
+    if (!m) return null;
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
+  }
+
+  function pedir(url, ok, fallo) {
+    var x = new XMLHttpRequest();
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      if (x.status >= 200 && x.status < 300) {
+        try { ok(JSON.parse(x.responseText)); } catch (e) { if (fallo) fallo(); }
+      } else if (fallo) {
+        fallo();
+      }
+    };
+    x.open('GET', url, true);
+    x.send(null);
+  }
+
+  function estadoAvance(real, prog) {
+    if (real >= prog) return 'ok';
+    if (real >= prog - 5) return 'alerta';
+    return 'mal';
+  }
+
+  function condicionClima(c) {
+    if (c === 0) return 'Despejado';
+    if (c <= 2) return 'Parcialmente nublado';
+    if (c === 3) return 'Nublado';
+    if (c === 45 || c === 48) return 'Niebla';
+    if (c >= 51 && c <= 57) return 'Llovizna';
+    if (c >= 61 && c <= 67) return 'Lluvia';
+    if (c >= 71 && c <= 77) return 'Nieve';
+    if (c >= 80 && c <= 82) return 'Chubascos';
+    if (c >= 95) return 'Tormenta';
+    return 'Variable';
+  }
+
+  // ---------- piezas de HTML ----------
+  function punto(estado) {
+    return '<span class="punto ' + (estado || '') + '"></span>';
+  }
+
+  function tarjeta(clase, titulo, valor, sub, estado, extra) {
+    return '<div class="tarjeta ' + (clase || '') + '">' +
+      '<div class="titulo">' + titulo + '</div>' +
+      punto(estado) +
+      '<div class="valor">' + valor + '</div>' +
+      (sub ? '<div class="sub">' + sub + '</div>' : '') +
+      (extra || '') +
+      '</div>';
+  }
+
+  function fila(html) { return '<div class="fila">' + html + '</div>'; }
+
+  function vacio() { return '<p class="vacio">Sin datos publicados para esta vista todavía.</p>'; }
+
+  // ---------- gráficos SVG dibujados a mano ----------
+  var GW = 1168;
+  var GH = 205;
+  var PAD_L = 56;
+  var PAD_R = 16;
+  var PAD_T = 14;
+  var PAD_B = 34;
+
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+    var r = v / p;
+    var n = r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10;
+    return n * p;
+  }
+
+  function grafico(html) { return '<div class="grafico"><svg width="' + GW + '" height="' + GH + '" viewBox="0 0 ' + GW + ' ' + GH + '" xmlns="http://www.w3.org/2000/svg">' + html + '</svg></div>'; }
+
+  function ejeY(yMin, yMax, unidad, decimales) {
+    var out = '';
+    var plotH = GH - PAD_T - PAD_B;
+    for (var i = 0; i <= 4; i++) {
+      var v = yMin + (yMax - yMin) * i / 4;
+      var y = PAD_T + plotH - (plotH * i / 4);
+      out += '<line x1="' + PAD_L + '" x2="' + (GW - PAD_R) + '" y1="' + y + '" y2="' + y + '" stroke="#e5e7eb" stroke-width="1"/>';
+      var etiqueta = decimales ? v.toFixed(0) : fmt(v);
+      out += '<text x="' + (PAD_L - 8) + '" y="' + (y + 5) + '" font-size="13" fill="#6b7280" text-anchor="end">' + etiqueta + unidad + '</text>';
+    }
+    return out;
+  }
+
+  function lineas(labels, series, yMin, yMax, unidad) {
+    var n = labels.length;
+    var plotW = GW - PAD_L - PAD_R;
+    var plotH = GH - PAD_T - PAD_B;
+    var out = ejeY(yMin, yMax, unidad, false);
+    function X(i) { return n > 1 ? PAD_L + plotW * i / (n - 1) : PAD_L + plotW / 2; }
+    function Y(v) { return PAD_T + plotH - plotH * (v - yMin) / (yMax - yMin); }
+    for (var s = 0; s < series.length; s++) {
+      var serie = series[s];
+      var seg = [];
+      var segmentos = [];
+      for (var i = 0; i < n; i++) {
+        var v = serie.vals[i];
+        if (v === null || v === undefined) {
+          if (seg.length) { segmentos.push(seg); seg = []; }
+        } else {
+          seg.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1));
+        }
+      }
+      if (seg.length) segmentos.push(seg);
+      for (var k = 0; k < segmentos.length; k++) {
+        out += '<polyline points="' + segmentos[k].join(' ') + '" fill="none" stroke="' + serie.color + '" stroke-width="' + (serie.ancho || 3) + '"' +
+          (serie.dash ? ' stroke-dasharray="' + serie.dash + '"' : '') + '/>';
+      }
+      for (var j = 0; j < n; j++) {
+        var w = serie.vals[j];
+        if (w !== null && w !== undefined && serie.puntos) {
+          out += '<circle cx="' + X(j).toFixed(1) + '" cy="' + Y(w).toFixed(1) + '" r="4" fill="' + serie.color + '"/>';
+        }
+      }
+    }
+    for (var l = 0; l < n; l++) {
+      out += '<text x="' + X(l).toFixed(1) + '" y="' + (GH - 10) + '" font-size="12" fill="#6b7280" text-anchor="middle">' + labels[l] + '</text>';
+    }
+    return grafico(out);
+  }
+
+  function leyenda(items) {
+    var out = '<div class="leyenda">';
+    for (var i = 0; i < items.length; i++) {
+      out += '<span><i class="cuadro" style="background:' + items[i].color + '"></i>' + items[i].nombre + '</span>';
+    }
+    return out + '</div>';
+  }
+
+  function barras(labels, series) {
+    var n = labels.length;
+    var plotW = GW - PAD_L - PAD_R;
+    var plotH = GH - PAD_T - PAD_B;
+    var maximo = 0;
+    for (var s = 0; s < series.length; s++) for (var i = 0; i < n; i++) if (series[s].vals[i] > maximo) maximo = series[s].vals[i];
+    var yMax = niceMax(maximo);
+    var out = ejeY(0, yMax, '', true);
+    var grupo = plotW / n;
+    var ancho = Math.min(40, grupo * 0.35);
+    for (var g = 0; g < n; g++) {
+      var x0 = PAD_L + grupo * g + (grupo - ancho * series.length) / 2;
+      for (var t = 0; t < series.length; t++) {
+        var v = series[t].vals[g] || 0;
+        var h = plotH * v / yMax;
+        out += '<rect x="' + (x0 + t * ancho).toFixed(1) + '" y="' + (PAD_T + plotH - h).toFixed(1) + '" width="' + (ancho - 4).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + series[t].color + '"/>';
+      }
+      out += '<text x="' + (PAD_L + grupo * g + grupo / 2) + '" y="' + (GH - 10) + '" font-size="12" fill="#6b7280" text-anchor="middle">' + labels[g] + '</text>';
+    }
+    return grafico(out);
+  }
+
+  // ---------- slides ----------
+  function slideKpis(d) {
+    var html = '';
+    var k = d.kpis;
+    var f1 = '', f2 = '';
+    for (var i = 0; i < k.length; i++) {
+      var estado = !k[i].disponible ? '' : k[i].ok === true ? 'ok' : k[i].ok === false ? 'mal' : '';
+      var card = tarjeta('', k[i].label, k[i].disponible ? k[i].valor : '—', 'Meta ' + k[i].meta, estado,
+        !k[i].disponible ? '<div class="nota">' + (k[i].motivo || 'Sin fuente de datos') + '</div>' : '');
+      if (i < 4) f1 += card; else f2 += card;
+    }
+    return '<div class="fila" style="height:190px">' + f1 + '</div><div class="fila" style="height:190px">' + f2 + '</div>';
+  }
+
+  function slideAvance(d) {
+    var a = d.avance;
+    if (!a) return vacio();
+    var mt = null;
+    var html = '<div class="fila" style="height:128px">';
+    for (var i = 0; i < a.partidas.length; i++) {
+      var p = a.partidas[i];
+      if (p.nombre === 'Movimiento de tierra') mt = p;
+      var sub = p.nombre === 'Pilas'
+        ? fmt(p.ejecutadas) + ' de ' + fmt(p.total) + ' pilas · programado ' + p.progPct + '%'
+        : 'Real · programado ' + p.progPct + '%';
+      html += tarjeta('tres' + (i === a.partidas.length - 1 ? ' ultima' : ''), p.nombre, p.realPct + '%', sub, estadoAvance(p.realPct, p.progPct), '');
+    }
+    html += '</div>';
+    if (mt) {
+      var labels = [];
+      var prog = [];
+      var real = [];
+      for (var j = 0; j < mt.series.length; j++) {
+        labels.push(mt.series[j].label);
+        prog.push(mt.series[j].prog);
+        real.push(mt.series[j].real);
+      }
+      html += lineas(labels, [
+        { vals: prog, color: '#9ca3af', dash: '6 4' },
+        { vals: real, color: OSCURO, puntos: true }
+      ], 0, 100, '%');
+      html += leyenda([{ nombre: 'Programado', color: '#9ca3af' }, { nombre: 'Real', color: OSCURO }]);
+    }
+    if (a.revisadoHasta) html += '<p class="texto">Última revisión de avance: ' + a.revisadoHasta + '</p>';
+    return html;
+  }
+
+  function slideCalendario(d) {
+    var c = d.calendario;
+    if (!c) return vacio();
+    var html = '<div class="fila" style="height:120px">' +
+      tarjeta('dos', 'Entregas próximos 30 días', fmt(c.proximos30Dias), 'unidades con fecha programada', '', '') +
+      tarjeta('dos ultima', 'Entregas realizadas · últimas 4 semanas', fmt(c.realizadasUltimas4Semanas), 'eventos ya pasados en el calendario', 'ok', '') +
+      '</div>';
+    var labels = [];
+    var real = [];
+    var prog = [];
+    for (var i = 0; i < c.semanas.length; i++) {
+      labels.push(c.semanas[i].label);
+      real.push(c.semanas[i].realizadas);
+      prog.push(c.semanas[i].programadas);
+    }
+    html += barras(labels, [{ vals: real, color: OSCURO }, { vals: prog, color: VERDE_CLARO }]);
+    html += leyenda([{ nombre: 'Realizadas', color: OSCURO }, { nombre: 'Programadas', color: VERDE_CLARO }]);
+    return html;
+  }
+
+  function slideGarantias(d) {
+    var g = d.garantias;
+    if (!g) return vacio();
+    var html = '<div class="fila" style="height:200px">' +
+      tarjeta('', 'Unidades en garantía', fmt(g.t + g.i + g.e), 'suma de 3 + 5 + 10 años', 'ok', '') +
+      tarjeta('', 'Garantía 3 años · terminaciones', fmt(g.t), pct(g.t, g.unidades), '', '') +
+      tarjeta('', 'Garantía 5 años · instalaciones', fmt(g.i), pct(g.i, g.unidades), '', '') +
+      tarjeta('ultima', 'Garantía 10 años · estructural', fmt(g.e), pct(g.e, g.unidades), '', '') +
+      '</div>';
+    html += '<p class="texto">' + fmt(g.unidades) + ' unidades entregadas. Una unidad con las tres garantías vigentes cuenta en cada una. Sin garantía: ' + fmt(g.sin) + '.</p>';
+    return html;
+  }
+
+  function slideMttr(d) {
+    var m = d.mttr;
+    if (!m) return vacio();
+    var cumple = m.ultimos12Meses <= META_MTTR;
+    var html = '<div class="fila" style="height:120px">' +
+      tarjeta('tres', 'MTTR últimos 12 meses', m.ultimos12Meses + ' días', 'Meta ≤ ' + META_MTTR + ' días', cumple ? 'ok' : 'mal', '') +
+      '</div>';
+    var labels = [];
+    var vals = [];
+    for (var i = 0; i < m.series.length; i++) { labels.push(m.series[i].label); vals.push(m.series[i].valor); }
+    var maximo = 0;
+    for (var j = 0; j < vals.length; j++) if (vals[j] > maximo) maximo = vals[j];
+    html += lineas(labels, [{ vals: vals, color: VERDE, puntos: true }], 0, niceMax(maximo), '');
+    return html;
+  }
+
+  function slideBacklog(d) {
+    var b = d.backlog;
+    if (!b) return vacio();
+    var html = '<div class="fila" style="height:120px">' + tarjeta('tres', 'Backlog neto acumulado', fmt(b.actual), 'casos abiertos hoy', '', '') + '</div>';
+    var labels = [], ing = [], cer = [], bl = [], maximo = 0;
+    for (var i = 0; i < b.series.length; i++) {
+      var s = b.series[i];
+      labels.push(s.label); ing.push(s.ingresados); cer.push(s.cerrados); bl.push(s.backlog);
+      maximo = Math.max(maximo, s.ingresados, s.cerrados, s.backlog);
+    }
+    html += lineas(labels, [
+      { vals: ing, color: OSCURO },
+      { vals: cer, color: VERDE_CLARO },
+      { vals: bl, color: AMBAR }
+    ], 0, niceMax(maximo), '');
+    html += leyenda([{ nombre: 'Ingresados', color: OSCURO }, { nombre: 'Cerrados', color: VERDE_CLARO }, { nombre: 'Backlog', color: AMBAR }]);
+    return html;
+  }
+
+  function slideCalidad(d) {
+    var r = d.reincidencia, e = d.encuesta;
+    if (!r && !e) return vacio();
+    var html = '<div class="fila" style="height:190px">';
+    if (r) {
+      html += tarjeta('dos', 'Tasa de reincidencia', r.tasaReincidencia + '%',
+        'Meta ≤ ' + META_REINCIDENCIA + '% · ' + fmt(r.totalConsiderados) + ' casos considerados',
+        parseFloat(r.tasaReincidencia) <= META_REINCIDENCIA ? 'ok' : 'mal', '');
+      html += tarjeta('dos ultima', 'Resueltos a la primera', r.tasaPrimeraVez + '%', 'first-time-fix', '', '');
+    }
+    html += '</div>';
+    if (e) {
+      html += '<div class="fila" style="height:190px">' +
+        tarjeta('dos', 'Encuestas respondidas', e.tasaRespuesta + '%',
+          'Meta ≥ ' + META_RESPUESTA + '% · ' + fmt(e.totalEncuestas) + ' encuestas',
+          e.tasaRespuesta >= META_RESPUESTA ? 'ok' : 'mal', '') +
+        tarjeta('dos ultima', 'NPS', e.nps + ' pts', 'Meta ≥ 60', e.nps >= 60 ? 'ok' : 'mal', '') +
+        '</div>';
+    }
+    return html;
+  }
+
+  var SLIDES = [
+    { titulo: 'Indicadores de gestión · Área Técnica', render: slideKpis },
+    { titulo: 'Avance de obra gruesa · LTO', render: slideAvance },
+    { titulo: 'Calendario de entregas', render: slideCalendario },
+    { titulo: 'Unidades en garantía', render: slideGarantias },
+    { titulo: 'Tiempo de resolución (MTTR)', render: slideMttr },
+    { titulo: 'Backlog neto acumulado', render: slideBacklog },
+    { titulo: 'Reincidencia y encuesta de satisfacción', render: slideCalidad }
+  ];
+
+  // ---------- montaje ----------
+  function montar() {
+    var main = $('main');
+    var html = '';
+    for (var i = 0; i < SLIDES.length; i++) {
+      var contenido = datos ? SLIDES[i].render(datos) : vacio();
+      html += '<section class="slide' + (i === activa ? ' activa' : '') + '" id="slide-' + i + '">' +
+        '<div class="contador">' + dosDig(i + 1) + ' / ' + dosDig(SLIDES.length) + '</div>' +
+        '<h2>' + SLIDES[i].titulo + '</h2>' +
+        contenido + '</section>';
+    }
+    main.innerHTML = html;
+    var puntos = '';
+    for (var p = 0; p < SLIDES.length; p++) puntos += '<span class="' + (p === activa ? 'on' : '') + '"></span>';
+    $('puntos').innerHTML = puntos;
+    $('muestra').style.display = datos && datos.muestra ? 'inline-block' : 'none';
+    var generado = datos ? parseIso(datos.generadoEn) : null;
+    $('datos-al').innerHTML = generado ? 'Datos al ' + horaLocal(generado) : (datos ? '' : 'Cargando datos…');
+  }
+
+  function cargarDatos() {
+    pedir('tv-data.json?_=' + new Date().getTime(), function (d) {
+      datos = d;
+      montar();
+    }, function () {
+      $('datos-al').innerHTML = 'Sin datos publicados';
+    });
+  }
+
+  function cargarClima() {
+    pedir(CLIMA_URL, function (d) {
+      var c = d.current, dia = d.daily;
+      $('clima').innerHTML = 'Santiago · ' + Math.round(c.temperature_2m) + '°C · ' + condicionClima(c.weather_code);
+      $('clima-sub').innerHTML = 'Mín ' + Math.round(dia.temperature_2m_min[0]) + '° · Máx ' + Math.round(dia.temperature_2m_max[0]) + '°';
+    }, function () {});
+  }
+
+  // ---------- escala y rotación ----------
+  function escalar() {
+    var w = window.innerWidth || document.documentElement.clientWidth;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var s = Math.min(w / LIENZO_W, h / LIENZO_H);
+    var lienzo = $('lienzo');
+    var x = (w - LIENZO_W * s) / 2;
+    var y = (h - LIENZO_H * s) / 2;
+    lienzo.style.left = x + 'px';
+    lienzo.style.top = y + 'px';
+    var t = 'scale(' + s + ')';
+    lienzo.style.webkitTransform = t;
+    lienzo.style.transform = t;
+  }
+
+  function mostrarSlide(i) {
+    activa = i;
+    inicioSlide = new Date().getTime();
+    for (var k = 0; k < SLIDES.length; k++) {
+      var sec = $('slide-' + k);
+      if (sec) sec.className = 'slide' + (k === activa ? ' activa' : '');
+    }
+    var puntos = $('puntos').getElementsByTagName('span');
+    for (var p = 0; p < puntos.length; p++) puntos[p].className = (p === activa ? 'on' : '');
+  }
+
+  function tick() {
+    var ahora = new Date();
+    $('reloj').innerHTML = horaLocal(ahora);
+    var transcurrido = new Date().getTime() - inicioSlide;
+    if (transcurrido >= DURACION_MS) {
+      mostrarSlide((activa + 1) % SLIDES.length);
+      transcurrido = 0;
+    }
+    $('progreso').style.width = Math.min(100, transcurrido / DURACION_MS * 100) + '%';
+  }
+
+  window.onresize = escalar;
+  escalar();
+  montar();
+  cargarDatos();
+  cargarClima();
+  setInterval(cargarDatos, REFRESCO_DATOS_MS);
+  setInterval(cargarClima, REFRESCO_CLIMA_MS);
+  tick();
+  setInterval(tick, 250);
+  document.title = 'Indicadores Área Técnica · Norte Verde';
+})();
+</script>
+</body>
 </html>
